@@ -1,14 +1,18 @@
 package orderflow.domain.user.model;
 
 public enum UserPermission {
-  ADMIN_CREATE("ADMIN_CREATE"),
-  ADMIN_DELETE("ADMIN_DELETE"),
-  ADMIN_READ("ADMIN_READ"),
-  ADMIN_UPDATE("ADMIN_UPDATE");
+  ADMIN_CREATE("admin:create"),
+  ADMIN_DELETE("admin:delete"),
+  ADMIN_READ("admin:read"),
+  ADMIN_UPDATE("admin:update");
 
-  private final String name;
+  private final String permission;
 
-  private UserPermission(String name) {
-    this.name = name;
+  private UserPermission(String permission) {
+    this.permission = permission;
+  }
+
+  public String getPermission() {
+    return this.permission;
   }
 }
