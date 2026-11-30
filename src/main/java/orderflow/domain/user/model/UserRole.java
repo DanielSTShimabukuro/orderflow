@@ -1,6 +1,7 @@
 package orderflow.domain.user.model;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public enum UserRole {
   USER(Set.of()),
@@ -15,5 +16,9 @@ public enum UserRole {
 
   private UserRole(Set<UserPermission> userPermissions) {
     this.userPermissions = Set.copyOf(userPermissions);
+  }
+
+  public Set<String> getPermissions() {
+    return this.userPermissions.stream().map(userPermission -> userPermission.getPermission()).collect(Collectors.toUnmodifiableSet());
   }
 }
