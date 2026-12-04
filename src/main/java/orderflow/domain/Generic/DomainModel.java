@@ -5,6 +5,14 @@ import java.util.Objects;
 import java.util.UUID;
 
 public abstract class DomainModel {
+  private final UUID id;
+  private final Instant createdAt;
+
+  protected DomainModel(Instant createdAt) {
+    this.id = UUID.randomUUID();
+    this.createdAt = requireNonNull(createdAt, "Created at");
+  }
+
   public static abstract class Builder<
     D extends DomainModel,
     B extends Builder<D, B>  
