@@ -12,6 +12,12 @@ public abstract class DomainModel {
     private UUID id;
     private Instant createdAt;
 
+    public final B id(UUID id) {
+      this.id = requireNonNull(id, "ID");
+
+      return this.self();
+    }
+
     protected abstract B self();
   }
 
