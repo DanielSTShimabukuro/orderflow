@@ -13,6 +13,10 @@ public abstract class DomainModel {
     this.createdAt = requireNonNull(createdAt, "Created at");
   }
 
+  public final UUID getId() {
+    return this.id;
+  }
+
   public static abstract class Builder<
     D extends DomainModel,
     B extends Builder<D, B>  
