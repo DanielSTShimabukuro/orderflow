@@ -25,6 +25,8 @@ public abstract class DomainModel {
     }
 
     protected abstract B self();
+
+    protected abstract D domain();
   }
 
   protected static <T> T requireNonNull(T value, String field) {
