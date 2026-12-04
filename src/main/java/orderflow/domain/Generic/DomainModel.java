@@ -18,6 +18,12 @@ public abstract class DomainModel {
       return this.self();
     }
 
+    public final B createdAt(Instant createdAt) {
+      this.createdAt = requireNonNull(createdAt, "Created at");
+
+      return this.self();
+    }
+
     protected abstract B self();
   }
 
