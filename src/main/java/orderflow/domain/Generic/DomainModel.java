@@ -17,6 +17,10 @@ public abstract class DomainModel {
     return this.id;
   }
 
+  public final Instant getCreatedAt() {
+    return this.createdAt;
+  }
+
   public static abstract class Builder<
     D extends DomainModel,
     B extends Builder<D, B>  
