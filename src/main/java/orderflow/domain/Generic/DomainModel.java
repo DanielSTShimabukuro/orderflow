@@ -24,6 +24,13 @@ public abstract class DomainModel {
       return this.self();
     }
 
+    public final D build() {
+      requireNonNull(id, "ID");
+      requireNonNull(createdAt, "Created at");
+
+      return requireNonNull(this.domain(), "Domain");
+    }
+
     protected abstract B self();
 
     protected abstract D domain();
