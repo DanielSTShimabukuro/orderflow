@@ -1,8 +1,20 @@
 package orderflow.domain.Generic;
 
+import java.time.Instant;
 import java.util.Objects;
+import java.util.UUID;
 
 public abstract class DomainModel {
+  public static abstract class Builder<
+    D extends DomainModel,
+    B extends Builder<D, B>  
+  > {
+    private UUID id;
+    private Instant createdAt;
+
+    protected abstract B self();
+  }
+
   protected static <T> T requireNonNull(T value, String field) {
     return Objects.requireNonNull(value, field + " must not be null.");
   }
