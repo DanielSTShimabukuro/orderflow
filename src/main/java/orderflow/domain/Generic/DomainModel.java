@@ -8,6 +8,13 @@ public abstract class DomainModel {
   private final UUID id;
   private final Instant createdAt;
 
+  protected DomainModel(Builder<?, ?> builder) {
+    requireNonNull(builder, "Builder");
+
+    this.id = requireNonNull(builder.id, "ID");
+    this.createdAt = requireNonNull(builder.createdAt, "Created at");
+  }
+
   protected DomainModel(Instant createdAt) {
     this.id = UUID.randomUUID();
     this.createdAt = requireNonNull(createdAt, "Created at");
@@ -59,7 +66,7 @@ public abstract class DomainModel {
   protected static String requireNonBlank(String value, String field) {
     requireNonNull(value, field);
 
-    if (value.isBlank()) throw new IllegalArgumentException(field + "must not be blank.");
+    if (value.isBlank()) throw new IllegalArgumentException(field + " must not be blank.");
 
     return value.strip();
   }
