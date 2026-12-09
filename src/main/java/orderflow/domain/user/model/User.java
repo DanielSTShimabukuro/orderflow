@@ -54,6 +54,12 @@ public class User extends DomainModel {
       return this.self();
     }
 
+    public Builder username(String username) {
+      this.username = requireNonBlank(username, "Username");
+
+      return this.self();
+    }
+
     protected Builder self() {
       return this;
     }
