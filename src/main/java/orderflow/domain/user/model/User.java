@@ -12,9 +12,9 @@ public class User extends DomainModel {
   
   public User(String email, String username, String password) {
     super();
-    this.email = email;
-    this.username = username;
-    this.password = password;
+    this.email = validateLength(email, null, 254, "Email");
+    this.username = validateLength(username, 3, 50, "Username");
+    this.password = requireNonBlank(password, "Password");
     this.userRole = UserRole.USER;
   }
 
@@ -35,11 +35,11 @@ public class User extends DomainModel {
   }
 
   public void setUsername(String username) {
-    this.username = username;
+    this.username = validateLength(username, 3, 50, "Username");
   }
 
   public void setPassword(String password) {
-    this.password = password;
+    this.password = requireNonBlank(password, "Password");
   }
 
   public static class Builder extends DomainModel.Builder<User, Builder> {
@@ -56,6 +56,12 @@ public class User extends DomainModel {
 
     public Builder username(String username) {
       this.username = requireNonBlank(username, "Username");
+
+      return this.self();
+    }
+
+    public Builder password(String password) {
+      this.password = requireNonBlank(password, "password");
 
       return this.self();
     }
