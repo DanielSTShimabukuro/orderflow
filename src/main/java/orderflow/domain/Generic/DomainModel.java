@@ -44,14 +44,38 @@ public abstract class DomainModel {
   }
 
   protected static <T> T requireNonNull(T value, String field) {
-    return Objects.requireNonNull(value, field + " must not be null.");
+    return Objects.requireNonNull(value, field + " must not be null");
   }
 
   protected static String requireNonBlank(String value, String field) {
     requireNonNull(value, field);
 
-    if (value.isBlank()) throw new IllegalArgumentException(field + " must not be blank.");
+    if (value.isBlank()) throw new IllegalArgumentException(field + " must not be blank");
 
     return value.strip();
+  }
+
+  protected static String validateLength(String value, Integer min, Integer max, String field) {
+    if (min == null && max == null) throw new IllegalArgumentException("Min and max must not be null");
+
+    if (min != null && max != null && min > max) throw new IllegalArgumentException("Min must not be greater than max");
+
+    value = requireNonBlank(value, field);
+
+    int length = value.codePointCount(0, value.length());
+
+    if (min != null) {
+      if (min < 0) throw new IllegalArgumentException("Min must not be lower than 0"); 
+
+      if (length < min) throw new IllegalArgumentException(field + " length must not be lower than " + min);
+    }
+
+    if (max != null) {
+      if (max < 0) throw new IllegalArgumentException("Max must not be lower than 0");
+
+      if (length > max) throw new IllegalArgumentException(field + " length must not be greater than " + max);
+    }
+    
+    return  value;
   }
 }
