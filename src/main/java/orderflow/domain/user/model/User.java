@@ -29,4 +29,8 @@ public class User extends DomainModel {
   public String getPassword() {
     return this.password;
   }
+
+  public UserRole getUserRole() {
+    return this.userRole;
+  }
 }
