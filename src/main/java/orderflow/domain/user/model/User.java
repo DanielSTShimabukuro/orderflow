@@ -33,4 +33,8 @@ public class User extends DomainModel {
   public UserRole getUserRole() {
     return this.userRole;
   }
+
+  public void setUsername(String username) {
+    this.username = username;
+  }
 }
