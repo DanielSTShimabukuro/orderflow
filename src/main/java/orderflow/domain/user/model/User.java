@@ -3,7 +3,8 @@ package orderflow.domain.user.model;
 import orderflow.domain.Generic.DomainModel;
 
 public class User extends DomainModel {
-  private String email;
+  private final String email;
+
   private String username;
   private String password;
 
@@ -15,5 +16,9 @@ public class User extends DomainModel {
     this.username = username;
     this.password = password;
     this.userRole = UserRole.USER;
+  }
+
+  public String getEmail() {
+    return this.email;
   }
 }
