@@ -35,7 +35,7 @@ public abstract class DomainModel {
     public final D build() {
       requireNonNull(id, "ID");
 
-      return requireNonNull(this.domain(), "Domain");
+      return this.domain();
     }
 
     protected abstract B self();

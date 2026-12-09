@@ -48,6 +48,12 @@ public class User extends DomainModel {
     private String password;
     private UserRole userRole;
 
+    public Builder email(String email) {
+      this.email = requireNonBlank(email, "Email");
+
+      return this.self();
+    }
+
     protected Builder self() {
       return this;
     }
