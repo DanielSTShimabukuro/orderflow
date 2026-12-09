@@ -66,6 +66,12 @@ public class User extends DomainModel {
       return this.self();
     }
 
+    public Builder userRole(UserRole userRole) {
+      this.userRole = requireNonNull(userRole, "User role");
+
+      return this.self();
+    }
+
     protected Builder self() {
       return this;
     }
