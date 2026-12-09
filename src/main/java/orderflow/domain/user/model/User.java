@@ -21,4 +21,8 @@ public class User extends DomainModel {
   public String getEmail() {
     return this.email;
   }
+
+  public String getUsername() {
+    return this.username;
+  }
 }
