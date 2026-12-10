@@ -18,6 +18,14 @@ public class User extends DomainModel {
     this.userRole = UserRole.USER;
   }
 
+  public User(Builder builder) {
+    super(builder);
+    this.email = validateLength(builder.email, null, 254, "Email");
+    this.username = validateLength(builder.username, 3, 50, "Username");
+    this.password = requireNonBlank(builder.password, "Password");
+    this.userRole = requireNonNull(builder.userRole, "User role");
+  }
+
   public String getEmail() {
     return this.email;
   }
