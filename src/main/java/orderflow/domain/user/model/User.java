@@ -57,13 +57,13 @@ public class User extends DomainModel {
     private UserRole userRole;
 
     public Builder email(String email) {
-      this.email = requireNonBlank(email, "Email");
+      this.email = validateLength(email, null, 254, "Email");
 
       return this.self();
     }
 
     public Builder username(String username) {
-      this.username = requireNonBlank(username, "Username");
+      this.username = validateLength(username, 3, 50, "Username");
 
       return this.self();
     }
@@ -82,6 +82,15 @@ public class User extends DomainModel {
 
     protected Builder self() {
       return this;
+    }
+
+    protected User domain() {
+      validateLength(this.email, null, 254, "Email");
+      validateLength(this.username, 3, 50, "Username");
+      requireNonBlank(this.password, "Password");
+      requireNonNull(this.userRole, "User role");
+
+      return new User(this.self());
     }
   }
 }
