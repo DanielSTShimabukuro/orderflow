@@ -22,6 +22,10 @@ public abstract class JpaEntity {
   @Version
   private long version;
 
+  protected JpaEntity(UUID id) {
+    this.id = requireNonNull(id, "ID");
+  }
+
   protected static <T> T requireNonNull(T value, String field) {
     return Objects.requireNonNull(value, field);
   }
