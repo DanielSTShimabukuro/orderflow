@@ -1,4 +1,4 @@
-package orderflow.infrastructure.persistence.generic;
+package orderflow.infrastructure.persistence.generic.entity;
 
 import java.util.UUID;
 

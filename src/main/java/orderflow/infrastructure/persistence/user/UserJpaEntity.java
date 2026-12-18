@@ -12,7 +12,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import orderflow.domain.user.model.UserRole;
-import orderflow.infrastructure.persistence.generic.JpaEntity;
+import orderflow.infrastructure.persistence.generic.entity.JpaEntity;
 
 @Entity
 @Table(name = "users")
