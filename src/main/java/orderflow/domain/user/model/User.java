@@ -14,7 +14,7 @@ public class User extends DomainModel {
     super();
     this.email = validateLength(email, null, 254, "Email");
     this.username = validateLength(username, 3, 50, "Username");
-    this.password = requireNonBlank(password, "Password");
+    this.password = validateLength(password, null, 255, "Password");
     this.userRole = UserRole.USER;
   }
 
@@ -22,7 +22,7 @@ public class User extends DomainModel {
     super(builder);
     this.email = validateLength(builder.email, null, 254, "Email");
     this.username = validateLength(builder.username, 3, 50, "Username");
-    this.password = requireNonBlank(builder.password, "Password");
+    this.password = validateLength(builder.password, null, 255, "Password");
     this.userRole = requireNonNull(builder.userRole, "User role");
   }
 
@@ -47,7 +47,7 @@ public class User extends DomainModel {
   }
 
   public void setPassword(String password) {
-    this.password = requireNonBlank(password, "Password");
+    this.password = validateLength(password, null, 255, "Password");
   }
 
   public static class Builder extends DomainModel.Builder<User, Builder> {
@@ -69,7 +69,7 @@ public class User extends DomainModel {
     }
 
     public Builder password(String password) {
-      this.password = requireNonBlank(password, "password");
+      this.password = validateLength(password, null, 255, "Password");
 
       return this.self();
     }
@@ -87,7 +87,7 @@ public class User extends DomainModel {
     protected User domain() {
       validateLength(this.email, null, 254, "Email");
       validateLength(this.username, 3, 50, "Username");
-      requireNonBlank(this.password, "Password");
+      validateLength(this.password, null, 255, "Password");
       requireNonNull(this.userRole, "User role");
 
       return new User(this.self());
