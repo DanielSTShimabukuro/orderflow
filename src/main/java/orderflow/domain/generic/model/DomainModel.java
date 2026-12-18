@@ -1,4 +1,4 @@
-package orderflow.domain.generic;
+package orderflow.domain.generic.model;
 
 import java.util.Objects;
 import java.util.UUID;

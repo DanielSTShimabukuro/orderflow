@@ -1,6 +1,6 @@
 package orderflow.domain.user.model;
 
-import orderflow.domain.generic.DomainModel;
+import orderflow.domain.generic.model.DomainModel;
 
 public class User extends DomainModel {
   private final String email;
