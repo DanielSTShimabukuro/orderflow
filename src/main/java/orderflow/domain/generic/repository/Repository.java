@@ -12,4 +12,6 @@ public interface Repository<D extends DomainModel> {
   PageOutput<D> findAll();
 
   Optional<D> findById(UUID id);
+
+  boolean existsById(UUID id);
 }
