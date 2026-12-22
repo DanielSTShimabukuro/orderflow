@@ -17,4 +17,8 @@ public record PageOutput<T> (List<T> content, int page, int size, long totalElem
 
     return totalElements / size + remainder;
   }
+
+  public boolean first() {
+    return page == 0;
+  }
 }
