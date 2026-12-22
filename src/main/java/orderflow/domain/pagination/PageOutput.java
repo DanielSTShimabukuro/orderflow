@@ -1,8 +1,17 @@
 package orderflow.domain.pagination;
 
 import java.util.List;
+import java.util.Objects;
 
 public record PageOutput<T> (List<T> content, int page, int size, long totalElements) {
+  public PageOutput {
+    content = List.copyOf(Objects.requireNonNull(content, "Content must not be null"));
+
+    if (page < 0 || size <= 0 || totalElements < 0) throw new IllegalArgumentException("Invalid values");
+
+    if (page > 0 && page >= this.totalPages()) throw new IllegalArgumentException("Page exceeds available pages.");
+  }
+
   public long totalPages() {
     long remainder = (totalElements % size == 0 ? 0 : 1);
 
