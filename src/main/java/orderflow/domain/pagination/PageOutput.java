@@ -25,4 +25,8 @@ public record PageOutput<T> (List<T> content, int page, int size, long totalElem
   public boolean last() {
     return this.totalPages() > 0 && page == this.totalPages() - 1;
   }
+
+  public boolean hasNext() {
+    return page < this.totalPages() - 1;
+  }
 }
