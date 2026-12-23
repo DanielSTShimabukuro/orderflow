@@ -1,5 +1,6 @@
 package orderflow.infrastructure.persistence.generic.repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -40,5 +41,10 @@ public abstract class RepositoryImpl<
     Page<D> page = this.jpaRepository.findAll(pageable).map(entity -> this.persistenceMapper.toDomain(entity));
 
     return PagePersistenceMapper.toOutput(page);
+  }
+
+  @Override
+  public Optional<D> findById(UUID id) {
+    return this.jpaRepository.findById(id).map(entity -> this.persistenceMapper.toDomain(entity));
   }
 }
