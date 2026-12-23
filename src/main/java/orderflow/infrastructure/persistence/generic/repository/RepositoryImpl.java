@@ -47,4 +47,9 @@ public abstract class RepositoryImpl<
   public Optional<D> findById(UUID id) {
     return this.jpaRepository.findById(id).map(entity -> this.persistenceMapper.toDomain(entity));
   }
+
+  @Override
+  public boolean existsById(UUID id) {
+    return this.jpaRepository.existsById(id);
+  }
 }
