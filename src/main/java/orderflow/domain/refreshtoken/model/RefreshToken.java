@@ -15,7 +15,8 @@ public class RefreshToken extends DomainModel {
   private final User user;
 
   public RefreshToken(String token, Clock clock, User user) {
-    this.token = requireNonBlank(token, "Token");
+    super();
+    this.token = validateLength(token, 42, 44, "Token");
     this.expiresAt = clock.instant().plus(DEFAULT_EXPIRATION);
     this.user = requireNonNull(user, "User");
   }
@@ -25,7 +26,13 @@ public class RefreshToken extends DomainModel {
     private Instant expiresAt;
     private User user;
 
-    public Builder self() {
+    public Builder token(String token) {
+      this.token = validateLength(token, 42, 44, "Token");
+
+      return this.self();
+    }
+
+    protected Builder self() {
       return this;
     }
   }
