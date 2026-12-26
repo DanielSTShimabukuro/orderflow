@@ -1,0 +1,22 @@
+package orderflow.domain.refreshtoken.model;
+
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+
+import orderflow.domain.generic.model.DomainModel;
+import orderflow.domain.user.model.User;
+
+public class RefreshToken extends DomainModel {
+  private static final Duration DEFAULT_EXPIRATION = Duration.ofDays(7);
+
+  private final String token;
+  private final Instant expiresAt;
+  private final User user;
+
+  public RefreshToken(String token, Clock clock, User user) {
+    this.token = requireNonBlank(token, "Token");
+    this.expiresAt = clock.instant().plus(DEFAULT_EXPIRATION);
+    this.user = requireNonNull(user, "User");
+  }
+}
