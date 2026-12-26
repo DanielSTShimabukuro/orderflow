@@ -38,6 +38,12 @@ public class RefreshToken extends DomainModel {
       return this.self();
     }
 
+    public Builder user(User user) {
+      this.user = requireNonNull(user, "User");
+
+      return this.self();
+    }
+
     protected Builder self() {
       return this;
     }
