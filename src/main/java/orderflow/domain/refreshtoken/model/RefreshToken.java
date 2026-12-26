@@ -32,6 +32,12 @@ public class RefreshToken extends DomainModel {
       return this.self();
     }
 
+    public Builder expiresAt(Instant expiresAt) {
+      this.expiresAt = requireNonNull(expiresAt, "Expires at");
+
+      return this.self();
+    }
+
     protected Builder self() {
       return this;
     }
