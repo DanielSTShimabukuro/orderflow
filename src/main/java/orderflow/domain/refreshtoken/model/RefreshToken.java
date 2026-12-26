@@ -19,4 +19,14 @@ public class RefreshToken extends DomainModel {
     this.expiresAt = clock.instant().plus(DEFAULT_EXPIRATION);
     this.user = requireNonNull(user, "User");
   }
+
+  public static class Builder extends DomainModel.Builder<RefreshToken, Builder> {
+    private String token;
+    private Instant expiresAt;
+    private User user;
+
+    public Builder self() {
+      return this;
+    }
+  }
 }
