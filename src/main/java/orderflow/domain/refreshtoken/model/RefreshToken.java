@@ -55,5 +55,13 @@ public class RefreshToken extends DomainModel {
     protected Builder self() {
       return this;
     }
+
+    protected RefreshToken domain() {
+      validateLength(this.token, 42, 44, "Token");
+      requireNonNull(this.expiresAt, "Expires at");
+      requireNonNull(this.user, "User");
+
+      return new RefreshToken(this.self());
+    }
   }
 }
