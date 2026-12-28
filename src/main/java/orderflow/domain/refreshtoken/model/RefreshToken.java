@@ -37,6 +37,10 @@ public class RefreshToken extends DomainModel {
     return this.expiresAt;
   }
 
+  public User getUser() {
+    return this.getUser();
+  }
+
   public static class Builder extends DomainModel.Builder<RefreshToken, Builder> {
     private String token;
     private Instant expiresAt;
