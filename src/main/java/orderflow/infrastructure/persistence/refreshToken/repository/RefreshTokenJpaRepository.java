@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import orderflow.infrastructure.persistence.refreshToken.entity.RefreshTokenJpaEntity;
 
 public interface RefreshTokenJpaRepository extends JpaRepository<UUID, RefreshTokenJpaEntity> {
-  Optional<RefreshTokenJpaEntity> findRefreshTokenByToken(String token);
+  Optional<RefreshTokenJpaEntity> findByToken(String token);
 }
