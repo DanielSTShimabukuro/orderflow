@@ -1,0 +1,27 @@
+package orderflow.infrastructure.security;
+
+import java.util.Collection;
+import java.util.stream.Collectors;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import lombok.RequiredArgsConstructor;
+import orderflow.domain.user.model.User;
+
+@RequiredArgsConstructor
+public class UserSecurityDetails implements UserDetails {
+  private final User user;
+
+  @Override
+  public Collection<? extends GrantedAuthority> getAuthorities() {
+    return this
+      .user
+      .getRole()
+      .getPermissions()
+      .stream()
+      .map(permission -> new SimpleGrantedAuthority(permission))
+      .collect(Collectors.toSet());
+  }
+}
