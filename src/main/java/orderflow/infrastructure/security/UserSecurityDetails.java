@@ -35,4 +35,9 @@ public class UserSecurityDetails implements UserDetails {
   public String getUsername() {
     return this.user.getUsername();
   }
+
+  @Override
+  public boolean isAccountNonExpired() {
+    return true;
+  }
 }
