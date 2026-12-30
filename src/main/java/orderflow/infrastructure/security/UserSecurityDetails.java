@@ -30,4 +30,9 @@ public class UserSecurityDetails implements UserDetails {
   public @Nullable String getPassword() {
     return this.user.getPassword();
   }
+
+  @Override
+  public String getUsername() {
+    return this.user.getUsername();
+  }
 }
