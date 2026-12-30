@@ -3,6 +3,7 @@ package orderflow.infrastructure.security;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -23,5 +24,10 @@ public class UserSecurityDetails implements UserDetails {
       .stream()
       .map(permission -> new SimpleGrantedAuthority(permission))
       .collect(Collectors.toSet());
+  }
+
+  @Override
+  public @Nullable String getPassword() {
+    return this.user.getPassword();
   }
 }
